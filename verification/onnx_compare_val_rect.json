@@ -1,0 +1,110 @@
+{
+ "pt_rect": true,
+ "images": 10,
+ "same_status": 9,
+ "max_score_diff": 0.1552,
+ "pt_time": {
+  "n": 30,
+  "median_ms": 46.1,
+  "p95_ms": 47.9,
+  "max_ms": 643.0
+ },
+ "onnx_time": {
+  "n": 30,
+  "median_ms": 32.3,
+  "p95_ms": 53.0,
+  "max_ms": 110.2
+ },
+ "rows": [
+  {
+   "image": "000010_bee15eafb13c.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 2,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.075
+  },
+  {
+   "image": "000011_6a823d1b533d.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0855
+  },
+  {
+   "image": "000012_49e60bc9f10c.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 2,
+   "candidates_onnx": 2,
+   "unmatched": 0,
+   "max_score_diff": 0.1552
+  },
+  {
+   "image": "000013_a872b4f15a50.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0936
+  },
+  {
+   "image": "000014_a0dfb253bdb5.png",
+   "pt": "REVIEW/PART_UNCERTAIN",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 0,
+   "candidates_onnx": 1,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000040_c8e073960ea1.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 2,
+   "candidates_onnx": 2,
+   "unmatched": 0,
+   "max_score_diff": 0.1082
+  },
+  {
+   "image": "000041_b577dd12f320.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 4,
+   "unmatched": 0,
+   "max_score_diff": 0.0545
+  },
+  {
+   "image": "000042_a217c3125ba0.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 2,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.1069
+  },
+  {
+   "image": "000043_4d709cdccf62.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0773
+  },
+  {
+   "image": "000044_922ad2b08cb8.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 1,
+   "candidates_onnx": 1,
+   "unmatched": 0,
+   "max_score_diff": 0.0853
+  }
+ ]
+}

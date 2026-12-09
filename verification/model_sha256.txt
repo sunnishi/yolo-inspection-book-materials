@@ -1,0 +1,1 @@
+ee1dcb7f1530887b69304b9859a886da6ed8fa290ce2b509a2d7302ecf78b167  runs/book_smoke/weights/best.pt

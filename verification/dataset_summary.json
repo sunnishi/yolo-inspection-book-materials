@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "group_assignment": {
+    "L07": "test",
+    "L05": "test",
+    "L02": "val",
+    "L08": "val",
+    "L09": "train",
+    "L06": "train",
+    "L11": "train",
+    "L03": "train",
+    "L04": "train",
+    "L00": "train",
+    "L01": "train",
+    "L10": "train"
+  },
+  "image_counts": {
+    "train": 40,
+    "val": 10,
+    "test": 10
+  },
+  "object_counts": {
+    "train": {
+      "0": 40,
+      "1": 32,
+      "2": 16
+    },
+    "val": {
+      "0": 10,
+      "1": 8,
+      "2": 4
+    },
+    "test": {
+      "0": 10,
+      "1": 8,
+      "2": 4
+    }
+  },
+  "negative_image_counts": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "leakage_check": "exact file content hashes only; not near duplicates"
+}

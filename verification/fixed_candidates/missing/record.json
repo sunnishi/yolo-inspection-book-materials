@@ -1,0 +1,48 @@
+{
+  "status": "REVIEW",
+  "reason": "CONNECTOR_UNCERTAIN",
+  "case": "missing",
+  "detections": [
+    {
+      "class_id": 0,
+      "score": 0.92,
+      "xyxy": [
+        100,
+        80,
+        540,
+        400
+      ]
+    }
+  ],
+  "quality": {
+    "readable": true,
+    "width": 640,
+    "height": 480,
+    "mean": 127.42477864583333,
+    "std": 55.12103065195075,
+    "saturated_fraction": 0.0
+  },
+  "config": {
+    "schema_version": 1,
+    "width": 640,
+    "height": 480,
+    "candidate_conf": 0.1,
+    "part_conf": 0.7,
+    "connector_conf": 0.65,
+    "defect_review": 0.25,
+    "defect_ng": 0.6,
+    "mean_min": 40.0,
+    "mean_max": 230.0,
+    "std_min": 5.0,
+    "saturated_max": 0.2,
+    "part_area_min": 0.15,
+    "part_area_max": 0.85,
+    "center_tolerance": 0.2
+  },
+  "source_type": "synthetic_fixed_candidates_NOT_YOLO",
+  "created_utc": "2026-12-09T01:36:08.913880+00:00",
+  "record_id": "20261209T013608_d8263087f3ee4978aa3a2f09f071f799",
+  "persisted_utc": "2026-12-09T01:36:08.914112+00:00",
+  "input_png_sha256": "4cced0c658e2ba05c287bcdbc8b58013fa4ec7481b40b59af5a28af301a0cadd",
+  "annotated_png_sha256": "36582e274e3b359a3b6353a8c9831a5c7debbd3f6f2c9ae18e6e8c3eca3c7764"
+}

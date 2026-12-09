@@ -1,0 +1,12 @@
+{
+  "split": "val",
+  "model_sha256": "ee1dcb7f1530887b69304b9859a886da6ed8fa290ce2b509a2d7302ecf78b167",
+  "dataset_yaml_sha256": "8795b867c5800e8575a5d4c0c6d0587a57a2e7083bccdad28058961dbf6db8b2",
+  "map50": 1.0,
+  "map50_95": 0.8846351301796846,
+  "class_map50_95": [
+    0.9539053905390539,
+    0.9,
+    0.8
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "status": "REVIEW",
+  "reason": "DARK_IMAGE",
+  "case": "dark",
+  "detections": [
+    {
+      "class_id": 0,
+      "score": 0.92,
+      "xyxy": [
+        100,
+        80,
+        540,
+        400
+      ]
+    },
+    {
+      "class_id": 1,
+      "score": 0.92,
+      "xyxy": [
+        250,
+        170,
+        390,
+        245
+      ]
+    },
+    {
+      "class_id": 2,
+      "score": 0.92,
+      "xyxy": [
+        406,
+        294,
+        458,
+        330
+      ]
+    }
+  ],
+  "quality": {
+    "readable": true,
+    "width": 640,
+    "height": 480,
+    "mean": 9.330419921875,
+    "std": 4.231186809377851,
+    "saturated_fraction": 0.0
+  },
+  "config": {
+    "schema_version": 1,
+    "width": 640,
+    "height": 480,
+    "candidate_conf": 0.1,
+    "part_conf": 0.7,
+    "connector_conf": 0.65,
+    "defect_review": 0.25,
+    "defect_ng": 0.6,
+    "mean_min": 40.0,
+    "mean_max": 230.0,
+    "std_min": 5.0,
+    "saturated_max": 0.2,
+    "part_area_min": 0.15,
+    "part_area_max": 0.85,
+    "center_tolerance": 0.2
+  },
+  "source_type": "synthetic_fixed_candidates_NOT_YOLO",
+  "created_utc": "2026-12-09T01:36:08.942424+00:00",
+  "record_id": "20261209T013608_a80bd6c29cf347c6a648a2609f6f570c",
+  "persisted_utc": "2026-12-09T01:36:08.942645+00:00",
+  "input_png_sha256": "8740d6f271bd822e4c02635d518b3e202b1e3272d2f79b05f15947ea6453c97e",
+  "annotated_png_sha256": "e12b7894b60f6dc0b74653aad8dc58e487d84fb0d00f2e3e2134ecc75505d823"
+}

@@ -1,0 +1,58 @@
+{
+  "status": "OK",
+  "reason": "RULES_SATISFIED",
+  "case": "ok",
+  "detections": [
+    {
+      "class_id": 0,
+      "score": 0.92,
+      "xyxy": [
+        100,
+        80,
+        540,
+        400
+      ]
+    },
+    {
+      "class_id": 1,
+      "score": 0.92,
+      "xyxy": [
+        250,
+        170,
+        390,
+        245
+      ]
+    }
+  ],
+  "quality": {
+    "readable": true,
+    "width": 640,
+    "height": 480,
+    "mean": 123.70865885416667,
+    "std": 55.71663201034614,
+    "saturated_fraction": 0.0
+  },
+  "config": {
+    "schema_version": 1,
+    "width": 640,
+    "height": 480,
+    "candidate_conf": 0.1,
+    "part_conf": 0.7,
+    "connector_conf": 0.65,
+    "defect_review": 0.25,
+    "defect_ng": 0.6,
+    "mean_min": 40.0,
+    "mean_max": 230.0,
+    "std_min": 5.0,
+    "saturated_max": 0.2,
+    "part_area_min": 0.15,
+    "part_area_max": 0.85,
+    "center_tolerance": 0.2
+  },
+  "source_type": "synthetic_fixed_candidates_NOT_YOLO",
+  "created_utc": "2026-12-09T01:36:08.857111+00:00",
+  "record_id": "20261209T013608_58a55594a6ab45d1a59052f4f919f2ad",
+  "persisted_utc": "2026-12-09T01:36:08.857633+00:00",
+  "input_png_sha256": "6b3e49f0d9bd2b4937a093726a0c6146eba9d9417c6c5fda304762973b292838",
+  "annotated_png_sha256": "f6b49cdbdb0336ac010cebd518ed233aac534fe487ec91e3a2d394005a3c4fa0"
+}

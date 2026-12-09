@@ -1,0 +1,12 @@
+{
+  "status": "ERROR",
+  "reason": "IMAGE_UNREADABLE",
+  "case": "unreadable",
+  "detections": [],
+  "quality": {
+    "readable": false
+  },
+  "source_type": "synthetic_error_case",
+  "record_id": "20261209T013608_18bd4ad645c94ae6aadcd86cc42a0e54",
+  "persisted_utc": "2026-12-09T01:36:08.971602+00:00"
+}

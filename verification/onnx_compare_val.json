@@ -1,0 +1,110 @@
+{
+ "pt_rect": false,
+ "images": 10,
+ "same_status": 10,
+ "max_score_diff": 0.0,
+ "pt_time": {
+  "n": 30,
+  "median_ms": 56.5,
+  "p95_ms": 57.8,
+  "max_ms": 646.7
+ },
+ "onnx_time": {
+  "n": 30,
+  "median_ms": 32.8,
+  "p95_ms": 38.5,
+  "max_ms": 100.0
+ },
+ "rows": [
+  {
+   "image": "000010_bee15eafb13c.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000011_6a823d1b533d.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000012_49e60bc9f10c.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 2,
+   "candidates_onnx": 2,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000013_a872b4f15a50.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000014_a0dfb253bdb5.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 1,
+   "candidates_onnx": 1,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000040_c8e073960ea1.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 2,
+   "candidates_onnx": 2,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000041_b577dd12f320.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 4,
+   "candidates_onnx": 4,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000042_a217c3125ba0.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000043_4d709cdccf62.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 3,
+   "candidates_onnx": 3,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  },
+  {
+   "image": "000044_922ad2b08cb8.png",
+   "pt": "REVIEW/PART_COUNT",
+   "onnx": "REVIEW/PART_COUNT",
+   "candidates_pt": 1,
+   "candidates_onnx": 1,
+   "unmatched": 0,
+   "max_score_diff": 0.0
+  }
+ ]
+}

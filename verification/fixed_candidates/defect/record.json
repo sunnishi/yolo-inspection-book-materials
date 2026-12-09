@@ -1,0 +1,68 @@
+{
+  "status": "NG",
+  "reason": "DEFECT_HIGH",
+  "case": "defect",
+  "detections": [
+    {
+      "class_id": 0,
+      "score": 0.92,
+      "xyxy": [
+        100,
+        80,
+        540,
+        400
+      ]
+    },
+    {
+      "class_id": 1,
+      "score": 0.92,
+      "xyxy": [
+        250,
+        170,
+        390,
+        245
+      ]
+    },
+    {
+      "class_id": 2,
+      "score": 0.92,
+      "xyxy": [
+        406,
+        294,
+        458,
+        330
+      ]
+    }
+  ],
+  "quality": {
+    "readable": true,
+    "width": 640,
+    "height": 480,
+    "mean": 123.59934895833334,
+    "std": 55.7375300734678,
+    "saturated_fraction": 0.0
+  },
+  "config": {
+    "schema_version": 1,
+    "width": 640,
+    "height": 480,
+    "candidate_conf": 0.1,
+    "part_conf": 0.7,
+    "connector_conf": 0.65,
+    "defect_review": 0.25,
+    "defect_ng": 0.6,
+    "mean_min": 40.0,
+    "mean_max": 230.0,
+    "std_min": 5.0,
+    "saturated_max": 0.2,
+    "part_area_min": 0.15,
+    "part_area_max": 0.85,
+    "center_tolerance": 0.2
+  },
+  "source_type": "synthetic_fixed_candidates_NOT_YOLO",
+  "created_utc": "2026-12-09T01:36:08.885951+00:00",
+  "record_id": "20261209T013608_66b2a4b343f242748c2716b8df688469",
+  "persisted_utc": "2026-12-09T01:36:08.886154+00:00",
+  "input_png_sha256": "35c967b69aeb60b1756f38fe767a46803031a9b4d259b3c706eaecc8e6403c6d",
+  "annotated_png_sha256": "af225abcc51901a4a3e3ebf4f61050f41041fb6d54f5d85464d6d734bbe3a1de"
+}

@@ -1,0 +1,26 @@
+{
+  "matrix": {
+    "OK": {
+      "OK": 873,
+      "NG": 9,
+      "REVIEW": 18,
+      "ERROR": 0
+    },
+    "NG": {
+      "OK": 1,
+      "NG": 90,
+      "REVIEW": 9,
+      "ERROR": 0
+    }
+  },
+  "n_ok": 900,
+  "n_ng": 100,
+  "ng_to_ok_rate": 0.01,
+  "ok_to_ng_rate": 0.01,
+  "ng_auto_ng_rate": 0.9,
+  "ok_auto_ok_rate": 0.97,
+  "review_rate_all": 0.027,
+  "error_rate_all": 0.0,
+  "zero_miss_one_sided_95_upper": null,
+  "upper_bound_assumption": "independent NG products with identical miss probability; zero misses only"
+}

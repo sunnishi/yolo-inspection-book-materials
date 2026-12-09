@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "python": "3.12.15",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "machine": "Apple M1 (CPU)",
+  "packages": {
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "PyYAML": "6.0.4",
+    "ultralytics": "8.4.231",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "opencv-python": "5.1.0.95",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0"
+  }
+}
