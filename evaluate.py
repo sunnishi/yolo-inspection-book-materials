@@ -10,7 +10,10 @@ def evaluate(rows):
     matrix = {truth: {s: 0 for s in ("OK", "NG", "REVIEW", "ERROR")} for truth in ("OK", "NG")}
     ids = set()
     for r in rows:
-        if not r["product_id"] or r["product_id"] in ids:
+        key = r.get("product_id")
+        if not isinstance(key, str) or not key or key.strip() != key:
+            raise ValueError(f"invalid product_id or surrounding whitespace: {key!r}")
+        if key in ids:
             raise ValueError("missing or duplicate product_id")
         ids.add(r["product_id"])
         if r["truth"] not in matrix or r["status"] not in matrix["OK"]:

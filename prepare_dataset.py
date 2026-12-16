@@ -2,6 +2,7 @@
 from pathlib import Path
 from collections import Counter, defaultdict
 import argparse
+import hashlib
 import csv
 import json
 import math
@@ -53,19 +54,22 @@ def prepare(root, manifest, out, seed=42):
         rows = list(reader)
     checked, paths = [], set()
     for row in rows:
-        if not row["group"].strip():
-            raise ValueError("empty group")
+        group = row.get("group")
+        if not group or group.strip() != group:
+            raise ValueError(f"invalid group or surrounding whitespace: {group!r}")
         image, label = inside(root, row["image"]), inside(root, row["label"])
         if image in paths:
             raise ValueError("duplicate image in manifest")
         paths.add(image)
         with Image.open(image) as im:
             im.load()
+            rgb = im.convert("RGB")
+            digest = hashlib.sha256(str(rgb.size).encode() + rgb.tobytes()).hexdigest()
             if im.width <= 0 or im.height <= 0:
                 raise ValueError("invalid image size")
         boxes = check_label(label)
         checked.append(dict(row, image_path=image, label_path=label,
-                            image_hash=sha256(image), label_hash=sha256(label), boxes=boxes))
+                            pixel_hash=digest, image_hash=sha256(image), label_hash=sha256(label), boxes=boxes))
     groups = sorted({r["group"] for r in checked})
     if len(groups) < 5:
         raise ValueError("need at least five independent groups for this example")
@@ -79,6 +83,7 @@ def prepare(root, manifest, out, seed=42):
     for r in checked:
         s = mapping[r["group"]]
         hashes[r["image_hash"]].add(s)
+        hashes[r["pixel_hash"]].add(s)
         counts[s].update(str(b[0]) for b in r["boxes"])
         image_counts[s] += 1
         negative_counts[s] += not r["boxes"]
@@ -99,7 +104,7 @@ def prepare(root, manifest, out, seed=42):
         shutil.copy2(r["image_path"], out / ip)
         shutil.copy2(r["label_path"], out / lp)
         manifest_rows.append({"image": str(ip), "label": str(lp), "group": r["group"],
-            "split": split, "source_image": r["image"], "image_sha256": r["image_hash"],
+            "split": split, "source_image": r["image"], "image_sha256": r["image_hash"], "rgb_sha256": r["pixel_hash"],
             "label_sha256": r["label_hash"]})
     with (out / "split_manifest.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=manifest_rows[0].keys()); w.writeheader(); w.writerows(manifest_rows)
@@ -107,7 +112,7 @@ def prepare(root, manifest, out, seed=42):
     (out / "dataset.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     summary = {"seed": seed, "group_assignment": mapping, "image_counts": dict(image_counts),
                "object_counts": counts, "negative_image_counts": dict(negative_counts),
-               "leakage_check": "exact file content hashes only; not near duplicates"}
+               "leakage_check": "file and decoded RGB hashes; not near duplicates"}
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
