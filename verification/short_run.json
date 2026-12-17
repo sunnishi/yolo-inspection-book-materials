@@ -1,0 +1,25 @@
+{
+  "epochs": 3,
+  "batch": 4,
+  "imgsz": 320,
+  "seed": 42,
+  "val": {
+    "split": "val",
+    "model_sha256": "13653c75ec09ef7f47c84b4fa98a293d3085ff7312cc9598b7f6ca6b8bbd46c3",
+    "map50": 0.18952348366908534,
+    "map50_95": 0.16884589323761456,
+    "class_map50_95": [
+      0.4594404084287806,
+      0.04709727128406314,
+      0.0
+    ]
+  },
+  "training_example_at_640": {
+    "source": "L00_001.png",
+    "status": "REVIEW",
+    "reason": "PART_COUNT",
+    "detections": [],
+    "ultralytics": "8.4.123",
+    "model_sha256": "13653c75ec09ef7f47c84b4fa98a293d3085ff7312cc9598b7f6ca6b8bbd46c3"
+  }
+}

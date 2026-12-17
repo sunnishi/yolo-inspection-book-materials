@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第10章　再検査の時間を変えてみよう</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:45em;padding:4vw 16px;background:#f5f7f6;color:#163245;font:16px/1.7 system-ui}
+h1{font-size:clamp(21px,4vw,32px);line-height:1.4}header,b{color:#006960}button{font:inherit;padding:.5em 1em;border:2px solid #006960;border-radius:5px;background:white;color:#006960;cursor:pointer}button[aria-pressed=true]{background:#006960;color:white}table{border-collapse:collapse;background:white;width:100%;margin-top:1em}td,th{text-align:center;padding:10px 2px;border-bottom:1px solid #ccd8da;font-variant-numeric:tabular-nums}th{font-size:.9em}thead{background:#163245;color:white}td.bad{background:#ffeadf;color:#922e12;font-weight:bold}output{display:block;background:white;padding:14px;border-left:4px solid #006960;margin-top:16px}small{display:block;margin-top:15px}
+</style>
+<header>YOLO画像検査　／　第10章　計算演習</header>
+<h1>再検査に使える時間が<br>あと1分短くなったら？</h1>
+<p>同じ1,000個に、三通りのしきい値を適用します。不良の通過は1個、良品のNG化は9個、要確認は30個まで。さらに再検査は1個20秒です。</p>
+<p>何分あれば候補Bを残せますか。</p>
+<div><button>10分</button> <button>9分</button> <button>8分</button></div>
+<section aria-live="polite">
+<table><thead><tr><th>候補</th><th>不良通過<br>／100</th><th>良品NG<br>／900</th><th>要確認<br>／1,000</th><th>判定</th></tr></thead><tbody></tbody></table>
+<output></output></section>
+<details><summary>しきい値と計算のしかた</summary>
+<p>Aは0.15／0.45、Bは0.25／0.60、Cは0.40／0.75。左の値未満ならOK、右の値以上ならNG、間は要確認です。ここでは全製品が撮像と部品の条件を満たします。</p>
+<p>候補Bは不良の9個と良品の18個を再検査します。27×20秒＝540秒。9分で余裕はゼロです。処理の集中や再撮影は別に検討します。</p></details>
+<small>教材用の手作りスコアを集計。実測した精度や量産での合格基準を示すものではありません。</small>
+<script>
+const scores=[[.05,1,837],[.2,0,36],[.3,3,0],[.42,3,0],[.52,3,18],[.67,4,6],[.85,86,3]]
+function calc(minutes){
+ const cap=Math.min(30,minutes*3), wins=[]
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',parseInt(b.textContent)===minutes))
+ document.querySelector('tbody').innerHTML=[['A',.15,.45],['B',.25,.60],['C',.4,.75]].map(([name,lo,hi])=>{
+ let pass=0,ng=0,hold=0
+ for(const [s,b,g] of scores){if(s<lo)pass+=b;else if(s>=hi)ng+=g;else hold+=g+b}
+ let ok=pass<=1&&ng<=9&&hold<=cap
+ if(ok)wins.push(name)
+ return '<tr><th>'+name+'</th>'+[pass,ng,hold].map((n,i)=>'<td class="'+(n>[1,9,cap][i]?'bad':'')+'">'+n+'</td>').join('')+'<td>'+(ok?'残す':'除外')+'</td></tr>'
+ }).join('')
+ document.querySelector('output').textContent=minutes+'分 × 60秒 ÷ 20秒 ＝ '+cap+'個まで。'+(wins.length?'候補'+wins.join('、')+'を次の検証へ進めます。'+(cap===27?' 余裕はありません。':' あと3個分の余裕があります。'):'全候補を見送ります。Bでも3個が残ります。未確認の製品は通せません。')
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>calc(parseInt(b.textContent)))
+calc(10)
+</script></html>

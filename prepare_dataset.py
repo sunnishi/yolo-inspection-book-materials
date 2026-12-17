@@ -51,12 +51,16 @@ def prepare(root, manifest, out, seed=42):
         reader = csv.DictReader(f)
         if not {"image", "label", "group"}.issubset(reader.fieldnames or []):
             raise ValueError("manifest needs image,label,group")
+        if len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise ValueError("duplicate manifest headers")
         rows = list(reader)
     checked, paths = [], set()
-    for row in rows:
+    for n, row in enumerate(rows, 2):
+        if None in row or not row["image"] or not row["label"]:
+            raise ValueError(f"row {n}: invalid manifest row")
         group = row.get("group")
         if not group or group.strip() != group:
-            raise ValueError(f"invalid group or surrounding whitespace: {group!r}")
+            raise ValueError(f"row {n}: invalid group or surrounding whitespace: {group!r}")
         image, label = inside(root, row["image"]), inside(root, row["label"])
         if image in paths:
             raise ValueError("duplicate image in manifest")

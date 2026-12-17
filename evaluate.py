@@ -37,7 +37,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--csv", required=True); p.add_argument("--out", required=True)
     a = p.parse_args()
     with open(a.csv, encoding="utf-8-sig", newline="") as f:
-        result = evaluate(list(csv.DictReader(f)))
+        reader = csv.DictReader(f)
+        cols = reader.fieldnames or []
+        if len(set(cols)) != len(cols) or not {"product_id", "truth", "status"} <= set(cols):
+            raise ValueError("invalid or duplicate headers")
+        rows = list(reader)
+        if any(None in r or None in r.values() for r in rows):
+            raise ValueError("inconsistent column count")
+        result = evaluate(rows)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     print(json.dumps(result, indent=2))

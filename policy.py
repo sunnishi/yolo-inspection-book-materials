@@ -50,25 +50,30 @@ def decision(status, reason):
 
 def decide(detections, quality, config=None):
     c = validate_config(dict(DEFAULT) if config is None else config)
-    if not quality.get("readable", False):
+    if not isinstance(quality, dict) or quality.get("readable") is not True:
         return decision("ERROR", "IMAGE_UNREADABLE")
-    if [quality.get("width"), quality.get("height")] != [c["width"], c["height"]]:
+    if any(type(quality.get(k)) is not int or quality[k] != c[k]
+           for k in ("width", "height")):
         return decision("ERROR", "IMAGE_SIZE")
     for key in ("mean", "std", "saturated_fraction"):
         x = quality.get(key)
-        if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        if isinstance(x, bool) or not isinstance(x, (int, float)) or not -255 <= x <= 255:
             return decision("ERROR", "QUALITY_INVALID")
     if not (0 <= quality["mean"] <= 255 and 0 <= quality["std"] <= 128
             and 0 <= quality["saturated_fraction"] <= 1):
         return decision("ERROR", "QUALITY_INVALID")
+    if not isinstance(detections, (list, tuple)):
+        return decision("ERROR", "DETECTION_INVALID")
     clean = []
     try:
         for d in detections:
             cl, score, box = d["class_id"], d["score"], d["xyxy"]
             if isinstance(cl, bool) or not isinstance(cl, int) or cl not in CLASSES:
                 return decision("ERROR", "CLASS_INVALID")
+            if not isinstance(box, (list, tuple)) or len(box) != 4:
+                return decision("ERROR", "DETECTION_INVALID")
             vals = [score, *box]
-            if len(box) != 4 or any(isinstance(x, bool) or
+            if any(isinstance(x, bool) or
                     not isinstance(x, (int, float)) or not math.isfinite(x) for x in vals):
                 return decision("ERROR", "DETECTION_INVALID")
             x1, y1, x2, y2 = box
@@ -77,7 +82,7 @@ def decide(detections, quality, config=None):
                 return decision("ERROR", "DETECTION_INVALID")
             if score >= c["candidate_conf"]:
                 clean.append(d)
-    except (TypeError, KeyError, ValueError):
+    except (TypeError, KeyError, ValueError, OverflowError):
         return decision("ERROR", "DETECTION_INVALID")
     if quality["mean"] < c["mean_min"]:
         return decision("REVIEW", "DARK_IMAGE")
@@ -108,6 +113,9 @@ def decide(detections, quality, config=None):
     connectors = [d for d in others if d["class_id"] == 1]
     if len(connectors) != 1 or connectors[0]["score"] < c["connector_conf"]:
         return decision("REVIEW", "CONNECTOR_UNCERTAIN")
+    a, b, e, f = connectors[0]["xyxy"]
+    if not (x1 <= a and y1 <= b and e <= x2 and f <= y2):
+        return decision("REVIEW", "CONNECTOR_EXTENT")
     defects = [d for d in others if d["class_id"] == 2]
     if any(d["score"] >= c["defect_ng"] for d in defects):
         return decision("NG", "DEFECT_HIGH")
