@@ -46,7 +46,7 @@ def check_label(path):
 def prepare(root, manifest, out, seed=42):
     root, manifest, out = Path(root).resolve(), Path(manifest), Path(out).resolve()
     if out.exists():
-        raise ValueError("output exists; choose a new dataset version")
+        raise ValueError(f"output exists: {out}; choose a new name such as dataset_v2")
     with manifest.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         if not {"image", "label", "group"}.issubset(reader.fieldnames or []):

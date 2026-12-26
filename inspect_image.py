@@ -18,7 +18,7 @@ def run(image, model_path, config_path, out, device="cpu"):
         record["config"] = c
         record["config_sha256"] = sha256(config_path)
         if not Path(model_path).is_file():
-            raise FileNotFoundError("local model file required")
+            raise FileNotFoundError(f"model file not found: {model_path}")
         record["model_sha256"] = sha256(model_path)
         im = read_image(image)
         record["source_sha256"] = sha256(image)
@@ -62,7 +62,10 @@ if __name__ == "__main__":
     a = p.parse_args()
     try:
         result, destination = run(a.image, a.model, a.config, a.out, a.device)
-        print(json.dumps({"status": result["status"], "reason": result["reason"], "path": str(destination)}, ensure_ascii=False))
+        shown = {"status": result["status"], "reason": result["reason"], "path": str(destination)}
+        if "error" in result:
+            shown["error"] = result["error"]
+        print(json.dumps(shown, ensure_ascii=False))
         sys.exit(2 if result["status"] == "ERROR" else 0)
     except Exception as e:
         print("PERSISTENCE_FAILURE: " + str(e), file=sys.stderr)

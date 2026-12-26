@@ -11,8 +11,9 @@ def main():
     p.add_argument("--split", choices=["val", "test"], default="val")
     p.add_argument("--device", default="cpu"); p.add_argument("--name", required=True)
     a = p.parse_args()
-    if not Path(a.model).is_file() or not Path(a.data).is_file():
-        p.error("local model and dataset yaml required")
+    for f in (a.model, a.data):
+        if not Path(f).is_file():
+            p.error(f"file not found: {f}")
     if (Path("runs") / a.name).exists():
         p.error("output exists; choose a new evaluation name")
     from ultralytics import YOLO

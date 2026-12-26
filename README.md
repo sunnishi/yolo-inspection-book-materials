@@ -2,13 +2,15 @@
 
 ## まず、6個のうち返事がなかった製品を探す
 
-[v1.1.0 の教材ZIP](https://github.com/sunnishi/yolo-inspection-book-materials/releases/download/v1.1.0/yolo_inspection_materials.zip) を展開します。Pythonなしでも、展開した lab/index.html をブラウザーで開けば、第10章の再検査時間を変更できます。8分の場合に候補Bが外れる理由を考えてください。
+[v1.2.0 の教材ZIP](https://github.com/sunnishi/yolo-inspection-book-materials/releases/download/v1.2.0/yolo_inspection_materials.zip) を展開します。Pythonなしでも、展開した lab/index.html をブラウザーで開けば、第10章の再検査時間を変更できます。8分の場合に候補Bが外れる理由を考えてください。
 
 Python 3.12では展開したフォルダーで、Windowsなら `py -3.12 reconcile.py`、macOSなら `python3.12 reconcile.py` を実行します。外部ライブラリは不要です。lab/plan.csv の予定6個を基準に lab/received.csv の5件を照合します。未着P02と報告済みエラーP06は別欄に出ます。不良3個のうち自動OKはP03だけです。
 
 - 期限後の集計用です。1個につき採用した結果は1件まで。未着はERRORに補い、未知・重複IDは停止します。物理的な隔離の成否は別に確認します。
-- 教材v1.1.0ではコネクタ枠が部品からはみ出すと要確認です。枠全体が部品に収まる製品を仮定します。取付位置、角度、深さは別の試験が必要です。画像のreadableは真偽値のTrueのみ成功として扱います。
+- 教材v1.1.0からはコネクタ枠が部品からはみ出すと要確認です。枠全体が部品に収まる製品を仮定します。取付位置、角度、深さは別の試験が必要です。画像のreadableは真偽値のTrueのみ成功として扱います。
 - 旧版の再現には [v1.0.1](https://github.com/sunnishi/yolo-inspection-book-materials/releases/tag/v1.0.1) を使ってください。
+
+v1.2.0（2026年12月26日）　本の数値がそのまま再現するよう、`requirements-yolo.txt` にPyTorchとONNX関係の版も固定しました（v1.1.0まではPyTorchの版が決まっておらず、入れる時期によって学習の数値が変わりました）。モデルのパスが違うときなどに、原因を画面にも表示します。判定規約と教材画像は変えていません。
 
 v1.0.1（2026年12月16日）　分割をまたいで同じ画像が入っていないか、ファイル全体に加え、復号後のRGB画素と寸法でも確認します。グループ名や製品IDの前後に空白があれば、修正を促して処理を止めます。切り抜きや類似画像は別途確認してください。
 
@@ -21,7 +23,7 @@ v1.0.1（2026年12月16日）　分割をまたいで同じ画像が入ってい
 
 ## 初回の実行
 
-Python 3.12がインストール済みであることを確認し、このフォルダを作業場所にします。Windows PowerShellは `py -3.12 --version`、macOSは `python3.12 --version` で存在を確認します。見つからなければPython公式の案内に従って導入します。
+Python 3.12がインストール済みであることを確認し、このフォルダ（`demo.py` が見える場所）を作業場所にします。ターミナルで `cd` と半角スペースを入力し、フォルダをドラッグしてEnterを押すと移動できます。Windows PowerShellは `py -3.12 --version`、macOSは `python3.12 --version` で存在を確認します。見つからなければPython公式の案内に従って導入します。
 
 Windows PowerShell：
 
@@ -51,6 +53,8 @@ python -m pip install -r requirements-yolo.txt
 python train.py --data dataset/dataset.yaml --model yolo26n.pt --epochs 100 --imgsz 640 --batch 8 --device cpu --name baseline
 python validate_model.py --model runs/baseline/weights/best.pt --data dataset/dataset.yaml --split val --name baseline_val
 ```
+
+100エポックは時間がかかります。教材で試すだけなら、先に `--epochs 12 --batch 4 --name book_smoke` で学習し、以降の `baseline` を `book_smoke` に読み替えてください（本の第8章の実験と同じ設定です）。
 
 モデル・設定の選択が終わったら、同じ構成を `--split test --name baseline_test` で最終評価します。実験・データの出力先は既存フォルダを上書きしません。再実行は新しい名前を指定します。
 
